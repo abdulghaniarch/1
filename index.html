@@ -33,10 +33,8 @@
 
   --success: #157a3c;
   --success-soft: #ebf9f0;
-  --success-border: #a6e3bd;
   --danger: #b42318;
   --danger-soft: #fef3f2;
-  --danger-border: #f6b9b2;
   --warn: #93480a;
   --warn-soft: #fffaeb;
   --warn-border: #fbdc8e;
@@ -182,25 +180,12 @@ strong {
   padding: 1.5rem;
 }
 
-.field-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.45rem;
-}
-
 .field-label {
   display: block;
   margin-bottom: 0.4rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
-}
-
-.field-head .field-label {
-  margin-bottom: 0;
 }
 
 .help {
@@ -210,52 +195,6 @@ strong {
 
 .panel-help {
   margin: -0.15rem 0 0.75rem;
-}
-
-/* --- engine mode pills --- */
-
-.mode-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.mode-label {
-  padding: 0 0.4rem;
-  font-size: 0.775rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.mode-btn {
-  padding: 0.22rem 0.6rem;
-  font: inherit;
-  font-size: 0.775rem;
-  font-weight: 600;
-  color: var(--muted);
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
-}
-
-.mode-btn:hover {
-  color: var(--text);
-}
-
-.mode-btn.is-active {
-  color: var(--accent);
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(16 24 40 / 0.08);
-}
-
-.mode-btn:focus-visible {
-  outline: 2px solid var(--accent);
 }
 
 /* --- tabs --- */
@@ -343,6 +282,7 @@ strong {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border-strong);
+  border-radius: 10px;
   border-radius: var(--radius-sm);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -422,48 +362,6 @@ textarea.text-input {
   overflow-y: auto;
 }
 
-.suggest li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.suggest li:hover {
-  background: var(--surface-2);
-}
-
-.suggest li[aria-selected="true"] {
-  background: var(--accent-soft);
-}
-
-.suggest .s-name {
-  flex: 1 1 auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.925rem;
-  color: var(--text);
-}
-
-.suggest .s-name b {
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.suggest .s-fam {
-  flex: 0 0 auto;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.775rem;
-  color: var(--muted);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
 /* --- swatch --- */
 
 .swatch {
@@ -473,61 +371,6 @@ textarea.text-input {
   border-radius: 4px;
   border: 1px solid rgb(16 24 40 / 0.18);
   flex: 0 0 auto;
-}
-
-/* --- review status pill & engine meta --- */
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.18rem 0.58rem;
-  font-size: 0.775rem;
-  font-weight: 600;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.status-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.status-pill.is-matched {
-  color: var(--success);
-  background: var(--success-soft);
-  border-color: var(--success-border);
-}
-
-.status-pill.is-review {
-  color: var(--warn);
-  background: var(--warn-soft);
-  border-color: var(--warn-border);
-}
-
-.batch-table tr.is-missing .status-pill.is-review {
-  color: var(--danger);
-  background: #fff;
-  border-color: var(--danger-border);
-}
-
-.engine-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-top: 0.85rem;
-  font-size: 0.825rem;
-  color: var(--muted);
-}
-
-.engine-trace {
-  color: var(--subtle);
 }
 
 /* --- results --- */
@@ -548,11 +391,6 @@ textarea.text-input {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 10px;
-}
-
-.result-item.is-review-card {
-  border-color: var(--warn-border);
-  background: #fffdf7;
 }
 
 .result-head {
@@ -737,13 +575,13 @@ textarea.text-input {
 .btn.is-done {
   color: var(--success);
   background: var(--success-soft);
-  border-color: var(--success-border);
+  border-color: #a6e3bd;
 }
 
 .btn.is-failed {
   color: var(--danger);
   background: var(--danger-soft);
-  border-color: var(--danger-border);
+  border-color: #f6b9b2;
 }
 
 .spin {
@@ -755,6 +593,32 @@ textarea.text-input {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* --- status pill (replaces confidence %) --- */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-pill.is-matched {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: #a6e3bd;
+}
+
+.status-pill.is-review {
+  color: var(--danger);
+  background: #fff;
+  border-color: #f6b9b2;
 }
 
 /* --- batch --- */
@@ -860,7 +724,7 @@ textarea.text-input {
   background: #fde8e6;
 }
 
-.batch-table tr.is-missing td.fam.is-other {
+.batch-table tr.is-missing td.fam {
   color: var(--danger);
   font-weight: 500;
 }
@@ -871,7 +735,6 @@ textarea.text-input {
   gap: 0.45rem;
 }
 
-/* Shown under a batch raw value when pipe segments or extra columns were split. */
 .split-hint {
   display: block;
   font-size: 0.8rem;
@@ -1032,12 +895,10 @@ textarea.text-input {
 .page-intro,
 .tabs,
 .field-label,
-.mode-bar,
 .help,
 .key,
 .btn,
 .status-pill,
-.engine-meta,
 .batch-copy-label,
 .batch-table th,
 .batch-table td.col-n,
@@ -1059,13 +920,14 @@ textarea.text-input {
         </div>
         <div class="header-status">
           <span id="boot-status" class="data-status" role="status" aria-live="polite"
-            >Smart engine v2.6 ready</span
+            >Ready</span
           >
           <button
             class="btn btn-secondary btn-sm"
             id="refresh-btn"
             type="button"
-            title="Re-read linked Google Sheet CSV sources right now"
+            hidden
+            title="Re-read the published Google Sheet right now"
           >
             Refresh data
           </button>
@@ -1123,16 +985,7 @@ textarea.text-input {
           role="tabpanel"
           aria-labelledby="tab-single"
         >
-          <div class="field-head">
-            <label class="field-label" for="query">Vendor color</label>
-            <div class="mode-bar" role="group" aria-label="Normalization mode">
-              <span class="mode-label">Mode:</span>
-              <button class="mode-btn is-active" type="button" data-mode="sense">Sense</button>
-              <button class="mode-btn" type="button" data-mode="smart">Smart</button>
-              <button class="mode-btn" type="button" data-mode="strict">Strict</button>
-            </div>
-          </div>
-
+          <label class="field-label" for="query">Vendor color</label>
           <div class="search-wrap">
             <div class="search-field">
               <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
@@ -1145,11 +998,8 @@ textarea.text-input {
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
-                placeholder="e.g. BLK/WHT, yllw, T.MORO / GOLD, or DK NV"
-                role="combobox"
-                aria-expanded="false"
-                aria-controls="suggest"
-                aria-autocomplete="list"
+                placeholder="e.g. yllw, brwn, bras, DK NV, or BLK/WHT"
+                aria-label="Vendor color"
               />
               <button
                 id="clear-btn"
@@ -1175,7 +1025,7 @@ textarea.text-input {
 
           <section id="results" class="results" hidden aria-live="polite">
             <div class="result-grid">
-              <div class="result-item" id="facing-card">
+              <div class="result-item">
                 <div class="result-head">
                   <span class="key">Customer facing color</span>
                   <button class="btn btn-secondary btn-sm" type="button" data-copy="facing">
@@ -1185,7 +1035,7 @@ textarea.text-input {
                 <div class="val" id="facing"></div>
               </div>
 
-              <div class="result-item" id="family-card">
+              <div class="result-item">
                 <div class="result-head">
                   <span class="key">Color family</span>
                   <button class="btn btn-secondary btn-sm" type="button" data-copy="family">
@@ -1196,13 +1046,9 @@ textarea.text-input {
               </div>
             </div>
 
-            <div class="engine-meta">
-              <span id="review-pill" class="status-pill is-matched">Matched</span>
-              <span id="engine-trace" class="engine-trace"></span>
-            </div>
-
             <p class="callout callout-warn" id="warn" hidden>
-              <strong>Under review:</strong> <span id="warn-text">This color wasn't recognized with certainty. Verify before pasting into NuORDER, or add it to a linked Google Sheet in <strong>Data sources</strong> and click <strong>Refresh data</strong>.</span>
+              <strong>Under review:</strong> This vendor color wasn't recognized with
+              certainty. Please verify before pasting into NuORDER.
             </p>
 
             <p class="did-you-mean" id="dym" hidden></p>
@@ -1231,18 +1077,10 @@ textarea.text-input {
           aria-labelledby="tab-batch"
           hidden
         >
-          <div class="field-head">
-            <label class="field-label" for="batch-input">Vendor colors</label>
-            <div class="mode-bar" role="group" aria-label="Batch normalization mode">
-              <span class="mode-label">Mode:</span>
-              <button class="mode-btn is-active" type="button" data-mode="sense">Sense</button>
-              <button class="mode-btn" type="button" data-mode="smart">Smart</button>
-              <button class="mode-btn" type="button" data-mode="strict">Strict</button>
-            </div>
-          </div>
+          <label class="field-label" for="batch-input">Vendor colors</label>
           <p class="help panel-help">
             One color per line. You can paste a column straight from Excel; if
-            you paste several columns, the first one is used. Press Ctrl+Enter to convert.
+            you paste several columns, the first one is used.
           </p>
           <textarea
             id="batch-input"
@@ -1250,7 +1088,7 @@ textarea.text-input {
             rows="7"
             spellcheck="false"
             autocapitalize="off"
-            placeholder="yllw&#10;brwn&#10;bras&#10;DRK NVY&#10;WASHED BLACK&#10;T.MORO / GOLD&#10;RETE ROSA 018/MIGN. NAP. DUSTY || DUSTY PINK 018"
+            placeholder="yllw&#10;brwn&#10;bras&#10;DRK NVY&#10;LGHT GRY&#10;WASHED BLACK&#10;T.MORO / GOLD&#10;RETE ROSA 018/MIGN. NAP. DUSTY || DUSTY PINK 018"
           ></textarea>
 
           <div class="batch-actions">
@@ -1313,8 +1151,8 @@ textarea.text-input {
           hidden
         >
           <p class="help panel-help">
-            Colors are resolved by the deterministic engine first, then checked against any
-            published CSV sheets below for custom vendor aliases.
+            Colors are resolved by the built-in color engine. Add a published
+            sheet below to include additional vendor aliases.
           </p>
 
           <ul id="source-list" class="source-list"></ul>
@@ -1327,7 +1165,7 @@ textarea.text-input {
               type="url"
               autocomplete="off"
               spellcheck="false"
-              placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv"
+              placeholder="https://docs.google.com/spreadsheets/…"
             />
             <button class="btn btn-primary" id="source-add" type="button">
               Add source
@@ -1339,25 +1177,23 @@ textarea.text-input {
           <p class="help batch-note">
             The sheet needs <strong>COLOR</strong> and
             <strong>Color Family</strong> columns. In Google Sheets use File →
-            Share → Publish to web → CSV. Sources are saved in this browser only.
-            The deterministic color engine remains the primary authority; imported
-            rows act as fallback aliases so unrecognized vendor names resolve cleanly
-            instead of staying <strong>Under review</strong>.
+            Share → Publish to web → CSV. This dashboard keeps the deterministic
+            color engine as the final authority; imported source rows can be added
+            as aliases without replacing the core rules.
           </p>
         </section>
       </div>
     </main>
 
     <footer class="container site-footer">
-      <span>NuORDER Color Lookup · Smart Engine v2.6</span>
+      <span>NuORDER Color Lookup</span>
       <span id="status-right"></span>
     </footer>
 
     <script>
 /* ============================================================
    NUORDER COLOR INTELLIGENCE ENGINE (v2.6)
-   Legacy & semantic rules preserved verbatim from GitHub code.
-   Confidence % replaced with Under Review flagging logic.
+   Exact color & color family logic from GitHub code.
    ============================================================ */
 
 const NOISE_WORDS = new Set([
@@ -1371,7 +1207,8 @@ const NOISE_WORDS = new Set([
 /* 2-letter prepositions kept intact so compound phrases like "TESTA DI MORO" work. */
 const CONNECTOR_WORDS = new Set(['DI','DE','DA','LA','LE','DU','OF']);
 
-/* Shortforms, vendor abbreviations, typos, and multilingual mappings (keys MUST be UPPERCASE). */
+/* Shortforms, vendor abbreviations, typos, and multilingual mappings (keys MUST be UPPERCASE).
+   Any 2-letter shortform listed here is expanded; unlisted 2-letter codes are stripped as noise. */
 const COLOR_MAP = {
   // Common English, apparel shortforms & vendor truncations
   'BLCK':'Black','BLAC':'Black','BLK':'Black','BK':'Black',
@@ -1467,6 +1304,7 @@ const OFF_WHITE_TERMS = new Set([
   'snow','chalk','alabaster','pearl','oatmeal','oat'
 ]);
 
+/* Original family rules retained and extended. */
 const FAMILY_RULES = [
   ['testa di moro','Brown'],['dusty pink','Pink'],['flame red','Red'],
   ['burnt sienna','Brown'],['maroon','Red'],['carmine','Red'],
@@ -1506,6 +1344,8 @@ const FAMILY_RULES = [
   ['plaid','Multi'],['stripe','Multi'],['tie dye','Multi'],['multi','Multi']
 ];
 
+/* Semantic fashion/vendor vocabulary. Each entry has a canonical customer
+   name, family and a confidence contribution. */
 const SENSE_MAP = [
   {terms:['blu notte','blunotte','midnight blue','bleu nuit','navy blue'], name:'Midnight Blue', family:'Blue', score:98},
   {terms:['blu marino','blue marine','marine','navy'], name:'Navy', family:'Blue', score:98},
@@ -1666,189 +1506,262 @@ const LANG_ALIASES = {
   'BLAU':'BLUE','GRAU':'GREY','BRAUN':'BROWN','GELB':'YELLOW'
 };
 
-/* Imported CSV alias store (populated from published Google Sheet links in Data sources) */
-const importedAliases = new Map();
-
-function titleCase(s) {
-  return s.toLowerCase().replace(/\b[\p{L}]/gu, c => c.toUpperCase());
+function titleCase(s){
+  return s.toLowerCase().replace(/\b[\p{L}]/gu,c=>c.toUpperCase());
 }
-
-function normalizeUnicode(s) {
-  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function normalizeUnicode(s){
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
-
-function cleanPunctuation(s) {
-  return s.replace(/[-\u2013\u2014/\\,.#()"'`_+:;]/g, ' ').replace(/\s+/g, ' ').trim();
+function cleanPunctuation(s){
+  return s.replace(/[-\u2013\u2014/\\,.#()"'`_+:;]/g,' ').replace(/\s+/g,' ').trim();
 }
-
-function hasWordOrPhrase(text, phrase) {
-  const escaped = normalizeUnicode(phrase).toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  if (!escaped) return false;
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(normalizeUnicode(text).toLowerCase());
+/* Whole-word / whole-phrase boundary match so "ash" never matches inside "washed". */
+function hasWordOrPhrase(text, phrase){
+  const escaped=normalizeUnicode(phrase).toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  if(!escaped) return false;
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`,'i').test(normalizeUnicode(text).toLowerCase());
 }
-
-function isCodeToken(t) {
+function isCodeToken(t){
   return /^\d+$/.test(t) || /\d/.test(t) || /^[A-Z]{1,2}\d+[A-Z0-9]*$/i.test(t);
 }
-
-function stripNoise(text, expandedLog) {
-  let t = text.replace(/\bNude\b/gi, 'Tan').replace(/&/g, ' and ');
+function stripNoise(text, expandedLog){
+  let t=text.replace(/\bNude\b/gi,'Tan').replace(/&/g,' and ');
 
   // 1. Expand dotted shortforms (e.g., T.MORO) before punctuation cleanup strips periods
-  const dottedKeys = Object.keys(COLOR_MAP)
-    .filter(k => k.includes('.'))
-    .sort((a, b) => b.length - a.length);
-  for (const k of dottedKeys) {
-    const escaped = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const rx = new RegExp('(^|[^A-Za-z0-9])' + escaped + '(?=[^A-Za-z0-9]|$)', 'gi');
-    if (rx.test(t)) {
-      if (expandedLog) expandedLog.push(`${k} → ${COLOR_MAP[k]}`);
-      t = t.replace(rx, '$1' + COLOR_MAP[k]);
+  const dottedKeys=Object.keys(COLOR_MAP)
+    .filter(k=>k.includes('.'))
+    .sort((a,b)=>b.length-a.length);
+  for(const k of dottedKeys){
+    const escaped=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const rx=new RegExp('(^|[^A-Za-z0-9])'+escaped+'(?=[^A-Za-z0-9]|$)','gi');
+    if(rx.test(t)){
+      if(expandedLog) expandedLog.push(`${k} → ${COLOR_MAP[k]}`);
+      t=t.replace(rx,'$1'+COLOR_MAP[k]);
     }
   }
 
-  t = cleanPunctuation(t);
-  const tokens = t.split(/\s+/).filter(Boolean);
-  const out = [];
-  for (let token of tokens) {
-    const upper = token.toUpperCase();
+  t=cleanPunctuation(t);
+  const tokens=t.split(/\s+/).filter(Boolean);
+  const out=[];
+  for(let token of tokens){
+    const upper=token.toUpperCase();
 
     // 2. Direct shortform/typo match (runs BEFORE length & noise filters)
-    if (COLOR_MAP[upper]) {
-      if (expandedLog) expandedLog.push(`${upper} → ${COLOR_MAP[upper]}`);
+    if(COLOR_MAP[upper]){
+      if(expandedLog) expandedLog.push(`${upper} → ${COLOR_MAP[upper]}`);
       out.push(COLOR_MAP[upper]);
       continue;
     }
 
     // 3. Glued alphanumeric shortforms (e.g., YLLW01 -> Yellow, BRWN2 -> Brown)
-    const alphaMatch = upper.match(/^([A-Z]+)\d+$/) || upper.match(/^\d+([A-Z]+)$/);
-    if (alphaMatch && COLOR_MAP[alphaMatch[1]]) {
-      if (expandedLog) expandedLog.push(`${upper} → ${COLOR_MAP[alphaMatch[1]]}`);
+    const alphaMatch=upper.match(/^([A-Z]+)\d+$/) || upper.match(/^\d+([A-Z]+)$/);
+    if(alphaMatch && COLOR_MAP[alphaMatch[1]]){
+      if(expandedLog) expandedLog.push(`${upper} → ${COLOR_MAP[alphaMatch[1]]}`);
       out.push(COLOR_MAP[alphaMatch[1]]);
       continue;
     }
 
-    if (isCodeToken(token)) continue;
-    if (token.length === 1 && /[A-Za-z]/.test(token)) continue;
-    // 4. Drop any unrecognized 2-letter vendor/size codes unless a connector word
-    if (token.length === 2 && /^[A-Za-z]{2}$/.test(token) && !CONNECTOR_WORDS.has(upper)) continue;
-    if (NOISE_WORDS.has(upper)) continue;
+    if(isCodeToken(token)) continue;
+    if(token.length===1 && /[A-Za-z]/.test(token)) continue;
+    // 4. Drop any unrecognized 2-letter vendor/size codes (e.g., DM, BR, XS, XL) unless a connector word
+    if(token.length===2 && /^[A-Za-z]{2}$/.test(token) && !CONNECTOR_WORDS.has(upper)) continue;
+    if(NOISE_WORDS.has(upper)) continue;
     out.push(token);
   }
   return out.join(' ');
 }
-
-function familyFromFacing(facing) {
-  for (const term of OFF_WHITE_TERMS) {
-    if (hasWordOrPhrase(facing, term)) return 'Off White';
+function findSense(text){
+  const normalized=normalizeUnicode(text).toLowerCase();
+  let best=null;
+  for(const item of SENSE_MAP){
+    for(const term of item.terms){
+      const nt=normalizeUnicode(term).toLowerCase();
+      if(hasWordOrPhrase(normalized, nt)){
+        const exactBonus=normalized.trim()===nt ? 3 : 0;
+        const score=item.score+exactBonus+(nt.includes(' ') ? 1 : 0);
+        if(!best || score>best.score || (score===best.score && nt.length>best.term.length)){
+          best={...item,term};
+        }
+      }
+    }
   }
-  for (const [match, fam] of FAMILY_RULES) {
-    if (hasWordOrPhrase(facing, match)) return fam;
+  return best;
+}
+function familyFromFacing(facing){
+  for(const term of OFF_WHITE_TERMS){
+    if(hasWordOrPhrase(facing, term)) return 'Off White';
+  }
+  for(const [match,fam] of FAMILY_RULES){
+    if(hasWordOrPhrase(facing, match)) return fam;
   }
   return 'Other';
 }
+function legacyExtract(raw){
+  let segments=raw.split(/\|+/).map(s=>s.trim()).filter(Boolean);
+  let cleanSegments=segments.map(s=>stripNoise(s)).filter(Boolean);
+  let fullText=cleanSegments.join(' ');
+  let upper=normalizeUnicode(fullText).toUpperCase();
 
-function legacyExtract(raw) {
-  const segments = raw.split(/\|+/).map(s => s.trim()).filter(Boolean);
-  const cleanSegments = segments.map(s => stripNoise(s)).filter(Boolean);
-  const fullText = cleanSegments.join(' ');
-  let upper = normalizeUnicode(fullText).toUpperCase();
-
-  const extracted = [];
-  for (const phrase of COMPOUNDS) {
-    const p = normalizeUnicode(phrase).toUpperCase();
-    if (hasWordOrPhrase(upper, p) && !extracted.includes(phrase)) {
+  const extracted=[];
+  for(const phrase of COMPOUNDS){
+    const p=normalizeUnicode(phrase).toUpperCase();
+    if(hasWordOrPhrase(upper, p) && !extracted.includes(phrase)){
       extracted.push(phrase);
-      const rx = new RegExp('(?:^|[^A-Z0-9])' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|[^A-Z0-9])', 'g');
-      upper = upper.replace(rx, ' ');
+      const rx=new RegExp('(?:^|[^A-Z0-9])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|[^A-Z0-9])','g');
+      upper=upper.replace(rx,' ');
     }
   }
-  for (const word of upper.split(/\s+/).filter(Boolean)) {
-    if (!extracted.includes(word)) extracted.push(word);
+  for(const word of upper.split(/\s+/).filter(Boolean)){
+    if(!extracted.includes(word)) extracted.push(word);
   }
 
-  const kept = [];
-  if (extracted.length > 0) {
+  const kept=[];
+  if(extracted.length>0){
     kept.push(extracted[0]);
-    if (MODIFIERS[extracted[0].toLowerCase()] && extracted.length > 1) {
+    if(MODIFIERS[extracted[0].toLowerCase()] && extracted.length>1){
       kept.push(extracted[1]);
     }
   }
 
-  let final = titleCase(kept.join(' '));
-  if (final.length > 30) {
-    const words = final.split(' ');
-    while (words.join(' ').length > 30 && words.length) words.pop();
-    final = words.join(' ');
+  let final=titleCase(kept.join(' '));
+  if(final.length>30){
+    const words=final.split(' ');
+    while(words.join(' ').length>30 && words.length) words.pop();
+    final=words.join(' ');
   }
   return final || '—';
 }
-
-function normalizeKnownWords(text) {
-  let s = normalizeUnicode(text).toUpperCase();
-  const replacements = Object.entries(LANG_ALIASES).sort((a, b) => b[0].length - a[0].length);
-  for (const [from, to] of replacements) {
-    s = s.replace(new RegExp('\\b' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g'), to);
+function normalizeKnownWords(text){
+  let s=normalizeUnicode(text).toUpperCase();
+  const replacements=Object.entries(LANG_ALIASES).sort((a,b)=>b[0].length-a[0].length);
+  for(const [from,to] of replacements){
+    s=s.replace(new RegExp('\\b'+from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g'),to);
   }
   return s;
 }
+function senseFacing(raw, expandedLog){
+  const cleaned=stripNoise(raw, expandedLog);
+  const normalized=normalizeKnownWords(cleaned);
+  const candidates=[];
 
-function senseFacing(raw, expandedLog) {
-  const cleaned = stripNoise(raw, expandedLog);
-  const normalized = normalizeKnownWords(cleaned);
-  const candidates = [];
-
-  for (const item of SENSE_MAP) {
-    for (const term of item.terms) {
-      const nt = normalizeKnownWords(term);
-      if (hasWordOrPhrase(normalized, nt)) {
-        candidates.push({ item, term, score: item.score + (nt.includes(' ') ? 2 : 0) });
+  for(const item of SENSE_MAP){
+    for(const term of item.terms){
+      const nt=normalizeKnownWords(term);
+      if(hasWordOrPhrase(normalized, nt)){
+        candidates.push({item,term,score:item.score+(nt.includes(' ')?2:0)});
       }
     }
   }
-  candidates.sort((a, b) => b.score - a.score || b.term.length - a.term.length);
+  candidates.sort((a,b)=>b.score-a.score || b.term.length-a.term.length);
 
-  const chosen = [];
-  for (const c of candidates) {
-    const already = chosen.some(x =>
-      x.item.family === c.item.family ||
-      hasWordOrPhrase(x.term, c.term) ||
-      hasWordOrPhrase(c.term, x.term)
-    );
-    if (!already) chosen.push(c);
-    if (chosen.length === 2) break;
+  const chosen=[];
+  for(const c of candidates){
+    const already=chosen.some(x=>x.item.family===c.item.family || hasWordOrPhrase(x.term, c.term) || hasWordOrPhrase(c.term, x.term));
+    if(!already) chosen.push(c);
+    if(chosen.length===2) break;
   }
 
-  if (!chosen.length) return null;
+  if(!chosen.length) return null;
 
-  const names = chosen.map(x => x.item.name);
-  const modifierWords = [];
-  for (const [word, canonical] of Object.entries(MODIFIERS)) {
-    if (hasWordOrPhrase(cleaned, word) && !names.some(n => hasWordOrPhrase(n, word))) {
+  let names=chosen.map(x=>x.item.name);
+  const modifierWords=[];
+  for(const [word,canonical] of Object.entries(MODIFIERS)){
+    if(hasWordOrPhrase(cleaned, word) && !names.some(n=>hasWordOrPhrase(n, word))){
       modifierWords.push(canonical);
     }
   }
-  if (modifierWords.length && names.length === 1 && !names[0].toLowerCase().startsWith(modifierWords[0].toLowerCase())) {
-    names[0] = modifierWords[0] + ' ' + names[0];
+  if(modifierWords.length && names.length===1 && !names[0].toLowerCase().startsWith(modifierWords[0].toLowerCase())){
+    names[0]=modifierWords[0]+' '+names[0];
   }
 
-  let facing = names.join(' ');
-  if (facing.length > 30) {
-    const parts = facing.split(' ');
-    while (parts.join(' ').length > 30) parts.pop();
-    facing = parts.join(' ');
+  let facing=names.join(' ');
+  if(facing.length>30){
+    const parts=facing.split(' ');
+    while(parts.join(' ').length>30) parts.pop();
+    facing=parts.join(' ');
   }
 
   return {
-    facing: facing || '—',
-    family: chosen[0].item.family,
-    term: chosen[0].term,
-    candidates: chosen
+    facing:facing || '—',
+    family:chosen[0].item.family,
+    confidence:Math.min(99,Math.max(...chosen.map(x=>x.score))),
+    term:chosen[0].term,
+    candidates:chosen
   };
 }
 
-/* Build set of known vocabulary tokens so valid legacy-rule colors (e.g. Maroon, Tan, Baby Blue)
-   are recognized while unknown vendor names (e.g. Abigail, 9/23, Brasx) flag as Under Review. */
+function processColorRules(rawInput, mode='sense'){
+  if(!rawInput || !rawInput.trim()){
+    return {facing:'—',family:'—',confidence:0,charLen:0,explanation:'Waiting for input.',detected:'none'};
+  }
+
+  const original=rawInput.trim();
+  const expandedLog=[];
+  const legacy=legacyExtract(original);
+  const sense=senseFacing(original, expandedLog);
+
+  let facing=legacy;
+  let family=familyFromFacing(facing);
+  let confidence=70;
+  let detected='legacy rule';
+  let reasons=[];
+
+  if(expandedLog.length){
+    reasons.push(`expanded shortforms (${[...new Set(expandedLog)].join(', ')})`);
+  }
+
+  if(mode==='strict'){
+    confidence=legacy==='—'?0:92;
+    detected='strict legacy rules';
+    reasons.push('legacy normalization rules applied');
+  }else if(mode==='smart'){
+    if(sense){
+      facing=sense.facing; family=sense.family; confidence=sense.confidence;
+      detected='semantic vocabulary';
+      reasons.push(`recognized "${sense.term}"`);
+    }else{
+      confidence=legacy==='—'?0:82;
+      detected='legacy + normalization';
+      reasons.push('legacy rules applied');
+    }
+  }else{
+    if(sense){
+      facing=sense.facing; family=sense.family; confidence=sense.confidence;
+      detected='sense engine';
+      reasons.push(`recognized "${sense.term}"`);
+      if(sense.candidates.length>1) reasons.push('resolved up to two color units');
+    }else if(legacy!=='—'){
+      confidence=80; detected='legacy fallback'; reasons.push('no semantic phrase matched; legacy rules retained');
+    }
+  }
+
+  if(facing==='—'){
+    family='Other'; confidence=0;
+    reasons.push('no recognized color unit');
+  }
+
+  if(rawInput.includes('|')) reasons.push('split supplier pipe segments');
+  if(/\d/.test(rawInput)) reasons.push('removed numeric/style codes');
+  if(/[-\u2013\u2014\/\\#()_,.-]/.test(rawInput)) reasons.push('normalized supplier punctuation');
+
+  const noiseFound=[...NOISE_WORDS].filter(w=>hasWordOrPhrase(rawInput, w));
+  if(noiseFound.length) reasons.push(`removed supplier noise (${noiseFound.slice(0,4).join(', ')})`);
+
+  return {
+    facing,
+    family,
+    confidence,
+    charLen:facing==='—'?0:facing.length,
+    detected,
+    explanation:reasons.length ? reasons.join(' · ') : 'normalized color',
+    term:sense?.term || ''
+  };
+}
+
+/* ============================================================
+   UNDER REVIEW EVALUATION & UI WIRING
+   ============================================================ */
+
 const KNOWN_VOCAB_WORDS = (() => {
   const set = new Set();
   const addPhrase = p => {
@@ -1870,129 +1783,31 @@ const KNOWN_VOCAB_WORDS = (() => {
   return set;
 })();
 
-function isFullyRecognizedLegacy(facing, family) {
-  if (!facing || facing === '—' || family === 'Other') return false;
-  const words = cleanPunctuation(normalizeUnicode(facing).toLowerCase()).split(/\s+/).filter(Boolean);
-  return words.length > 0 && words.every(w => KNOWN_VOCAB_WORDS.has(w));
-}
+const importedAliases = new Map();
 
-function lookupImportedSheet(raw) {
-  if (!importedAliases.size) return null;
-  const directKey = cleanPunctuation(normalizeUnicode(raw).toLowerCase());
-  if (importedAliases.has(directKey)) return importedAliases.get(directKey);
-  const strippedKey = cleanPunctuation(normalizeUnicode(stripNoise(raw)).toLowerCase());
-  if (strippedKey && importedAliases.has(strippedKey)) return importedAliases.get(strippedKey);
-  return null;
-}
+function evaluateVendorColor(rawInput) {
+  const r = processColorRules(rawInput, 'sense');
+  const words = cleanPunctuation(normalizeUnicode(r.facing).toLowerCase()).split(/\s+/).filter(Boolean);
+  const allWordsKnown = words.length > 0 && words.every(w => KNOWN_VOCAB_WORDS.has(w));
 
-function processColorRules(rawInput, mode = 'sense') {
-  if (!rawInput || !rawInput.trim()) {
-    return {
-      facing: '—',
-      family: '—',
-      underReview: false,
-      reviewReason: '',
-      charLen: 0,
-      detected: 'none',
-      explanation: 'Waiting for input.'
-    };
-  }
+  let facing = r.facing;
+  let family = r.family;
+  let underReview = facing === '—' || family === 'Other' || (r.confidence < 90 && !allWordsKnown);
 
-  const original = rawInput.trim();
-  const expandedLog = [];
-  const legacy = legacyExtract(original);
-  const sense = senseFacing(original, expandedLog);
-
-  let facing = legacy;
-  let family = familyFromFacing(facing);
-  let underReview = false;
-  let reviewReason = '';
-  let detected = 'legacy rule';
-  const reasons = [];
-
-  if (expandedLog.length) {
-    reasons.push(`expanded shortforms (${[...new Set(expandedLog)].join(', ')})`);
-  }
-
-  if (mode === 'strict') {
-    detected = 'strict legacy rules';
-    reasons.push('legacy normalization rules applied');
-    if (facing === '—' || !isFullyRecognizedLegacy(facing, family)) {
-      underReview = true;
-      reviewReason = facing === '—'
-        ? 'No valid color words remained after stripping vendor codes/noise.'
-        : 'Unrecognized vendor color under strict rules.';
-    }
-  } else if (mode === 'smart') {
-    if (sense) {
-      facing = sense.facing;
-      family = sense.family;
-      detected = 'semantic vocabulary';
-      reasons.push(`recognized "${sense.term}"`);
-    } else {
-      detected = 'legacy + normalization';
-      reasons.push('legacy rules applied');
-      if (!isFullyRecognizedLegacy(facing, family)) {
-        underReview = true;
-        reviewReason = 'No semantic match found; verify fallback output before using in NuORDER.';
-      }
-    }
-  } else {
-    if (sense) {
-      facing = sense.facing;
-      family = sense.family;
-      detected = 'sense engine';
-      reasons.push(`recognized "${sense.term}"`);
-      if (sense.candidates.length > 1) reasons.push('resolved up to two color units');
-    } else if (legacy !== '—') {
-      detected = 'legacy fallback';
-      reasons.push('no semantic phrase matched; legacy rules retained');
-      if (!isFullyRecognizedLegacy(facing, family)) {
-        underReview = true;
-        reviewReason = 'No semantic phrase matched in the engine.';
-      }
-    }
-  }
-
-  if (facing === '—') {
-    family = 'Other';
-    underReview = true;
-    reviewReason = 'No recognized color unit found in the vendor string.';
-    reasons.push('no recognized color unit');
-  }
-
-  // Fallback to linked Google Sheet CSV aliases ONLY when deterministic engine is Under Review
-  if (underReview) {
-    const sheetHit = lookupImportedSheet(original);
-    if (sheetHit) {
-      facing = sheetHit.facing;
-      family = sheetHit.family;
+  // Imported CSV rows only act as fallback aliases without replacing deterministic engine rules
+  if (underReview && importedAliases.size > 0) {
+    const key = cleanPunctuation(normalizeUnicode(rawInput).toLowerCase());
+    const strippedKey = cleanPunctuation(normalizeUnicode(stripNoise(rawInput)).toLowerCase());
+    const hit = importedAliases.get(key) || (strippedKey ? importedAliases.get(strippedKey) : null);
+    if (hit) {
+      facing = hit.facing;
+      family = hit.family;
       underReview = false;
-      reviewReason = '';
-      detected = 'linked sheet';
-      reasons.push(`matched in ${sheetHit.sourceName}`);
     }
   }
 
-  if (rawInput.includes('|')) reasons.push('split supplier pipe segments');
-  if (/\d/.test(rawInput)) reasons.push('removed numeric/style codes');
-  if (/[-\u2013\u2014\/\\#()_,.-]/.test(rawInput)) reasons.push('normalized supplier punctuation');
-
-  const noiseFound = [...NOISE_WORDS].filter(w => hasWordOrPhrase(rawInput, w));
-  if (noiseFound.length) reasons.push(`removed supplier noise (${noiseFound.slice(0, 4).join(', ')})`);
-
-  return {
-    facing,
-    family,
-    underReview,
-    reviewReason,
-    charLen: facing === '—' ? 0 : facing.length,
-    detected,
-    explanation: reasons.length ? reasons.join(' · ') : 'normalized color'
-  };
+  return { facing, family, underReview };
 }
-
-/* ---------------- Swatches, Autocomplete & Fuzzy Suggestions ---------------- */
 
 function getSwatchBackground(family, facing = '') {
   const f = (family || '').toLowerCase();
@@ -2018,7 +1833,6 @@ function getSwatchBackground(family, facing = '') {
     case 'tan': return '#d2b48c';
     case 'beige':
     case 'beige / neutral': return '#e5d5b7';
-    case 'metallic': return 'linear-gradient(135deg, #d4af37, #f3e5ab, #9ca3af)';
     case 'multi': return 'conic-gradient(from 180deg, #ef4444, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444)';
     default: return 'repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 3px, #d1d5db 3px, #d1d5db 6px)';
   }
@@ -2032,31 +1846,19 @@ function createSwatch(family, facing) {
   return s;
 }
 
-const SUGGESTION_INDEX = (() => {
+const CANONICAL_POOL = (() => {
   const map = new Map();
-  for (const item of SENSE_MAP) {
-    map.set(item.name.toLowerCase(), { name: item.name, family: item.family });
-  }
-  for (const [term, fam] of FAMILY_RULES) {
+  for (const item of SENSE_MAP) map.set(item.name.toLowerCase(), item.name);
+  for (const [term] of FAMILY_RULES) {
     const tc = titleCase(term);
-    if (!map.has(tc.toLowerCase())) map.set(tc.toLowerCase(), { name: tc, family: fam });
+    if (!map.has(tc.toLowerCase())) map.set(tc.toLowerCase(), tc);
   }
   for (const term of OFF_WHITE_TERMS) {
     const tc = titleCase(term);
-    if (!map.has(tc.toLowerCase())) map.set(tc.toLowerCase(), { name: tc, family: 'Off White' });
+    if (!map.has(tc.toLowerCase())) map.set(tc.toLowerCase(), tc);
   }
-  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return [...map.values()];
 })();
-
-function getPoolWithImports() {
-  if (!importedAliases.size) return SUGGESTION_INDEX;
-  const merged = new Map(SUGGESTION_INDEX.map(x => [x.name.toLowerCase(), x]));
-  for (const [, val] of importedAliases) {
-    const k = val.facing.toLowerCase();
-    if (!merged.has(k)) merged.set(k, { name: val.facing, family: val.family });
-  }
-  return [...merged.values()];
-}
 
 function levenshtein(a, b) {
   if (a === b) return 0;
@@ -2078,47 +1880,27 @@ function levenshtein(a, b) {
 function findDidYouMean(raw) {
   const clean = cleanPunctuation(normalizeUnicode(raw).toLowerCase());
   if (!clean || clean.length < 3) return [];
-  const pool = getPoolWithImports();
   const scored = [];
-  for (const entry of pool) {
-    const target = entry.name.toLowerCase();
+  for (const name of CANONICAL_POOL) {
+    const target = name.toLowerCase();
     const dist = levenshtein(clean, target);
     const maxDist = target.length <= 5 ? 2 : 3;
-    if (dist > 0 && dist <= maxDist) {
-      scored.push({ ...entry, dist });
-    }
+    if (dist > 0 && dist <= maxDist) scored.push({ name, dist });
   }
   scored.sort((a, b) => a.dist - b.dist || a.name.length - b.name.length);
-  return scored.slice(0, 3);
+  return scored.slice(0, 3).map(s => s.name);
 }
 
-/* ---------------- UI State & Event Wiring ---------------- */
+/* ---------------- DOM Controls ---------------- */
 
 const $ = id => document.getElementById(id);
-let currentMode = 'sense';
 let lastSingle = null;
 let lastBatchRows = [];
-let activeSuggestIndex = -1;
-let currentSuggestions = [];
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[m]));
-}
 
 function updateClock() {
   $('status-right').textContent = 'Updated ' + new Date().toLocaleTimeString([], {
     hour: '2-digit', minute: '2-digit'
   });
-}
-
-function updateBootStatus() {
-  const extra = importedAliases.size;
-  $('boot-status').classList.remove('is-error');
-  $('boot-status').textContent = extra > 0
-    ? `Engine v2.6 + ${extra.toLocaleString()} sheet aliases`
-    : 'Smart engine v2.6 ready';
 }
 
 /* --- Tabs --- */
@@ -2146,21 +1928,7 @@ tabs.forEach((tab, idx) => {
   });
 });
 
-/* --- Mode Buttons (synced between Single & Batch) --- */
-document.querySelectorAll('.mode-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    currentMode = btn.dataset.mode;
-    document.querySelectorAll('.mode-btn').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.mode === currentMode);
-    });
-    runSingle(false);
-    if (!$('batch-out').hidden && $('batch-input').value.trim()) {
-      runBatch();
-    }
-  });
-});
-
-/* --- Clipboard Helper --- */
+/* --- Clipboard --- */
 function copyWithFeedback(text, btn) {
   if (!text || text === '—') return;
   const orig = btn.dataset.origLabel || btn.textContent.trim();
@@ -2187,8 +1955,7 @@ function copyWithFeedback(text, btn) {
     document.body.appendChild(ta);
     ta.select();
     try {
-      const ok = document.execCommand('copy');
-      markDone(ok);
+      markDone(document.execCommand('copy'));
     } catch (e) {
       markDone(false);
     }
@@ -2196,106 +1963,21 @@ function copyWithFeedback(text, btn) {
   }
 }
 
-/* --- Autocomplete Dropdown --- */
-function closeSuggest() {
-  $('suggest').hidden = true;
-  $('query').setAttribute('aria-expanded', 'false');
-  activeSuggestIndex = -1;
-  currentSuggestions = [];
-}
-
-function renderSuggest(raw) {
-  const q = raw.trim().toLowerCase();
-  if (q.length < 2 || /[|/\d]/.test(q)) {
-    closeSuggest();
-    return;
-  }
-
-  const pool = getPoolWithImports();
-  const starts = [];
-  const contains = [];
-  for (const item of pool) {
-    const lower = item.name.toLowerCase();
-    if (lower.startsWith(q)) starts.push(item);
-    else if (lower.includes(q)) contains.push(item);
-  }
-  const matches = [...starts, ...contains].slice(0, 8);
-  if (!matches.length || (matches.length === 1 && matches[0].name.toLowerCase() === q)) {
-    closeSuggest();
-    return;
-  }
-
-  currentSuggestions = matches;
-  activeSuggestIndex = -1;
-  const ul = $('suggest');
-  ul.innerHTML = '';
-
-  matches.forEach((m, idx) => {
-    const li = document.createElement('li');
-    li.setAttribute('role', 'option');
-    li.setAttribute('aria-selected', 'false');
-    li.appendChild(createSwatch(m.family, m.name));
-
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 's-name';
-    const matchIdx = m.name.toLowerCase().indexOf(q);
-    if (matchIdx >= 0) {
-      nameSpan.innerHTML =
-        escapeHtml(m.name.slice(0, matchIdx)) +
-        '<b>' + escapeHtml(m.name.slice(matchIdx, matchIdx + q.length)) + '</b>' +
-        escapeHtml(m.name.slice(matchIdx + q.length));
-    } else {
-      nameSpan.textContent = m.name;
-    }
-    li.appendChild(nameSpan);
-
-    const famSpan = document.createElement('span');
-    famSpan.className = 's-fam';
-    famSpan.textContent = m.family;
-    li.appendChild(famSpan);
-
-    li.addEventListener('mousedown', e => {
-      e.preventDefault();
-      $('query').value = m.name;
-      closeSuggest();
-      runSingle(false);
-    });
-    li.addEventListener('mouseenter', () => setActiveSuggest(idx));
-    ul.appendChild(li);
-  });
-
-  ul.hidden = false;
-  $('query').setAttribute('aria-expanded', 'true');
-}
-
-function setActiveSuggest(idx) {
-  const items = [...$('suggest').querySelectorAll('li')];
-  activeSuggestIndex = idx;
-  items.forEach((li, i) => li.setAttribute('aria-selected', String(i === idx)));
-  if (idx >= 0 && items[idx]) items[idx].scrollIntoView({ block: 'nearest' });
-}
-
 /* --- Single Lookup --- */
-function runSingle(showDropdown = true) {
+function runSingle() {
   const raw = $('query').value;
   $('clear-btn').hidden = !raw.length;
 
   if (!raw.trim()) {
     $('results').hidden = true;
     lastSingle = null;
-    closeSuggest();
     return;
   }
 
-  if (showDropdown && document.activeElement === $('query')) {
-    renderSuggest(raw);
-  }
-
-  const r = processColorRules(raw, currentMode);
+  const r = evaluateVendorColor(raw);
   lastSingle = r;
   $('results').hidden = false;
 
-  // Customer facing color card
   const facingEl = $('facing');
   facingEl.innerHTML = '';
   const facingMissing = r.facing === '—';
@@ -2303,50 +1985,30 @@ function runSingle(showDropdown = true) {
   if (!facingMissing) facingEl.appendChild(createSwatch(r.family, r.facing));
   facingEl.appendChild(document.createTextNode(r.facing));
 
-  // Color family card
   const familyEl = $('family');
   familyEl.innerHTML = '';
-  const familyMissing = r.family === 'Other' || r.family === '—';
+  const familyMissing = r.underReview;
   familyEl.classList.toggle('is-missing', familyMissing);
   if (!familyMissing) familyEl.appendChild(createSwatch(r.family, r.facing));
   familyEl.appendChild(document.createTextNode(r.family));
 
-  $('facing-card').classList.toggle('is-review-card', r.underReview);
-  $('family-card').classList.toggle('is-review-card', r.underReview);
+  $('warn').hidden = !r.underReview;
 
-  // Under review pill & warning banner
-  const pill = $('review-pill');
-  pill.className = 'status-pill ' + (r.underReview ? 'is-review' : 'is-matched');
-  pill.textContent = r.underReview ? 'Under review' : 'Matched';
-
-  $('engine-trace').textContent = `${r.charLen}/30 chars · ${r.detected} · ${r.explanation}`;
-
-  const warn = $('warn');
-  if (r.underReview) {
-    $('warn-text').innerHTML =
-      `${escapeHtml(r.reviewReason)} Verify before pasting into NuORDER, or add it to a published Google Sheet in <strong>Data sources</strong> and click <strong>Refresh data</strong>.`;
-    warn.hidden = false;
-  } else {
-    warn.hidden = true;
-  }
-
-  // Did you mean suggestions when Under Review
   const dym = $('dym');
   dym.innerHTML = '';
   if (r.underReview) {
     const suggestions = findDidYouMean(raw);
     if (suggestions.length) {
       dym.appendChild(document.createTextNode('Did you mean '));
-      suggestions.forEach((s, i) => {
+      suggestions.forEach((name, i) => {
         if (i > 0) dym.appendChild(document.createTextNode(i === suggestions.length - 1 ? ' or ' : ', '));
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'dym-btn';
-        b.textContent = s.name;
+        b.textContent = name;
         b.addEventListener('click', () => {
-          $('query').value = s.name;
-          closeSuggest();
-          runSingle(false);
+          $('query').value = name;
+          runSingle();
           $('query').focus();
         });
         dym.appendChild(b);
@@ -2360,7 +2022,6 @@ function runSingle(showDropdown = true) {
     dym.hidden = true;
   }
 
-  // Copy for NuORDER block (with real tab character inside .tab-glyph)
   const pasteCode = $('paste');
   pasteCode.innerHTML = '';
   pasteCode.appendChild(document.createTextNode(r.facing));
@@ -2375,49 +2036,23 @@ function runSingle(showDropdown = true) {
   document.querySelector('[data-copy="family"]').disabled = facingMissing;
 }
 
-$('query').addEventListener('input', () => runSingle(true));
-$('query').addEventListener('blur', () => setTimeout(closeSuggest, 150));
+$('query').addEventListener('input', runSingle);
 $('query').addEventListener('keydown', e => {
-  const suggestOpen = !$('suggest').hidden && currentSuggestions.length > 0;
-  if (e.key === 'ArrowDown' && suggestOpen) {
+  if (e.key === 'Enter') {
     e.preventDefault();
-    setActiveSuggest((activeSuggestIndex + 1) % currentSuggestions.length);
-  } else if (e.key === 'ArrowUp' && suggestOpen) {
-    e.preventDefault();
-    setActiveSuggest((activeSuggestIndex - 1 + currentSuggestions.length) % currentSuggestions.length);
-  } else if (e.key === 'Tab' && suggestOpen) {
-    e.preventDefault();
-    const pick = currentSuggestions[activeSuggestIndex >= 0 ? activeSuggestIndex : 0];
-    if (pick) {
-      $('query').value = pick.name;
-      closeSuggest();
-      runSingle(false);
-    }
-  } else if (e.key === 'Enter') {
-    e.preventDefault();
-    if (suggestOpen && activeSuggestIndex >= 0) {
-      const pick = currentSuggestions[activeSuggestIndex];
-      $('query').value = pick.name;
-      closeSuggest();
-      runSingle(false);
-    } else if (lastSingle && lastSingle.facing !== '—') {
-      closeSuggest();
+    if (lastSingle && lastSingle.facing !== '—') {
       copyWithFeedback(`${lastSingle.facing}\t${lastSingle.family}`, $('copy-btn'));
     }
   } else if (e.key === 'Escape') {
     e.preventDefault();
-    if (suggestOpen) {
-      closeSuggest();
-    } else {
-      $('query').value = '';
-      runSingle(false);
-    }
+    $('query').value = '';
+    runSingle();
   }
 });
 
 $('clear-btn').addEventListener('click', () => {
   $('query').value = '';
-  runSingle(false);
+  runSingle();
   $('query').focus();
 });
 
@@ -2438,13 +2073,17 @@ function runBatch() {
 
   for (const line of rawLines) {
     if (!line.trim()) continue;
-    const cols = line.split('\t');
-    const firstCol = cols[0].trim();
-    if (!firstCol) continue;
-    entries.push({
-      raw: firstCol,
-      extraColsTrimmed: cols.length > 1 && cols.slice(1).some(c => c.trim().length > 0)
-    });
+    if (line.includes('\t')) {
+      const cols = line.split('\t');
+      const val = (cols[0].trim() || cols.find(c => c.trim()) || '').trim();
+      if (!val) continue;
+      entries.push({
+        raw: val,
+        extraColsTrimmed: cols.filter(c => c.trim().length > 0).length > 1
+      });
+    } else {
+      entries.push({ raw: line.trim(), extraColsTrimmed: false });
+    }
   }
 
   const tbody = $('batch-rows');
@@ -2460,30 +2099,29 @@ function runBatch() {
   let reviewCount = 0;
 
   entries.forEach((entry, idx) => {
-    const r = processColorRules(entry.raw, currentMode);
+    const r = evaluateVendorColor(entry.raw);
     if (r.underReview) reviewCount++;
     const statusText = r.underReview ? 'Under review' : 'Matched';
-    lastBatchRows.push({ raw: entry.raw, facing: r.facing, family: r.family, underReview: r.underReview, status: statusText });
+    lastBatchRows.push({
+      raw: entry.raw,
+      facing: r.facing,
+      family: r.family,
+      underReview: r.underReview,
+      status: statusText
+    });
 
     const tr = document.createElement('tr');
     if (r.underReview) tr.classList.add('is-missing');
 
-    // #
     const tdN = document.createElement('td');
     tdN.className = 'col-n';
     tdN.textContent = idx + 1;
     tr.appendChild(tdN);
 
-    // Vendor color
     const tdRaw = document.createElement('td');
     tdRaw.className = 'raw';
     tdRaw.appendChild(document.createTextNode(entry.raw));
-    if (entry.raw.includes('|')) {
-      const hint = document.createElement('span');
-      hint.className = 'split-hint';
-      hint.textContent = 'Resolved pipe segments';
-      tdRaw.appendChild(hint);
-    } else if (entry.extraColsTrimmed) {
+    if (entry.extraColsTrimmed) {
       const hint = document.createElement('span');
       hint.className = 'split-hint';
       hint.textContent = 'Used first pasted column';
@@ -2491,23 +2129,20 @@ function runBatch() {
     }
     tr.appendChild(tdRaw);
 
-    // Customer facing color
     const tdFacing = document.createElement('td');
     tdFacing.className = 'facing';
     tdFacing.textContent = r.facing;
     tr.appendChild(tdFacing);
 
-    // Color family
     const tdFam = document.createElement('td');
-    tdFam.className = 'fam' + (r.family === 'Other' ? ' is-other' : '');
+    tdFam.className = 'fam';
     const famWrap = document.createElement('span');
     famWrap.className = 'fam-cell';
-    famWrap.appendChild(createSwatch(r.family, r.facing));
+    if (!r.underReview) famWrap.appendChild(createSwatch(r.family, r.facing));
     famWrap.appendChild(document.createTextNode(r.family));
     tdFam.appendChild(famWrap);
     tr.appendChild(tdFam);
 
-    // Review Status
     const tdStatus = document.createElement('td');
     tdStatus.className = 'col-status';
     const pill = document.createElement('span');
@@ -2527,7 +2162,7 @@ function runBatch() {
   $('copy-missing').disabled = reviewCount === 0;
   const note = $('batch-note');
   if (reviewCount > 0) {
-    note.textContent = `${reviewCount} ${reviewCount === 1 ? 'row is' : 'rows are'} marked Under review. Verify them manually or click "Under review only" to copy those vendor colors.`;
+    note.textContent = `${reviewCount} ${reviewCount === 1 ? 'color is' : 'colors are'} marked Under review.`;
     note.hidden = false;
   } else {
     note.hidden = true;
@@ -2587,9 +2222,9 @@ $('download-csv').addEventListener('click', () => {
   URL.revokeObjectURL(url);
 });
 
-/* ---------------- Data Sources (Published Google Sheet CSVs) ---------------- */
+/* ---------------- Data Sources ---------------- */
 
-const STORAGE_KEY = 'nuorder_csv_sources_v26';
+const STORAGE_KEY = 'nuorder_csv_sources';
 let customSources = [];
 
 function loadSavedSourceUrls() {
@@ -2651,16 +2286,16 @@ function rebuildAliasMap() {
     if (src.status !== 'ready' || !src.entries) continue;
     for (const entry of src.entries) {
       if (!importedAliases.has(entry.key)) {
-        importedAliases.set(entry.key, {
-          facing: entry.facing,
-          family: entry.family,
-          sourceName: src.name
-        });
+        importedAliases.set(entry.key, { facing: entry.facing, family: entry.family });
       }
     }
   }
-  updateBootStatus();
-  if ($('query').value.trim()) runSingle(false);
+  $('refresh-btn').hidden = customSources.length === 0;
+  $('boot-status').textContent = importedAliases.size > 0
+    ? `Ready · ${importedAliases.size.toLocaleString()} custom aliases`
+    : 'Ready';
+
+  if ($('query').value.trim()) runSingle();
   if (!$('batch-out').hidden && $('batch-input').value.trim()) runBatch();
 }
 
@@ -2668,13 +2303,12 @@ function renderSourcesList() {
   const ul = $('source-list');
   ul.innerHTML = '';
 
-  // Built-in deterministic engine (always primary)
   const builtinLi = document.createElement('li');
   builtinLi.innerHTML = `
     <span class="src-dot" aria-hidden="true"></span>
-    <span class="src-name">Deterministic Engine v2.6</span>
-    <span class="src-url">Built-in shortforms, multilingual &amp; semantic rules (primary authority)</span>
-    <span class="src-meta">${SENSE_MAP.length + FAMILY_RULES.length} rules</span>
+    <span class="src-name">Built-in color engine</span>
+    <span class="src-url">Deterministic shortform, multilingual &amp; semantic color rules</span>
+    <span class="src-meta">Active</span>
   `;
   ul.appendChild(builtinLi);
 
@@ -2825,7 +2459,6 @@ $('source-add').addEventListener('click', async () => {
 
 $('refresh-btn').addEventListener('click', refreshAllSources);
 
-/* --- Boot --- */
 (function init() {
   customSources = loadSavedSourceUrls().map((url, idx) => ({
     name: `Custom Sheet ${idx + 1}`,
@@ -2836,7 +2469,7 @@ $('refresh-btn').addEventListener('click', refreshAllSources);
     error: ''
   }));
   renderSourcesList();
-  updateBootStatus();
+  rebuildAliasMap();
   updateClock();
   if (customSources.length) {
     refreshAllSources();
